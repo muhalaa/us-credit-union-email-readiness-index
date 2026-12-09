@@ -1,0 +1,488 @@
+{
+  "profile": "data-package",
+  "name": "us-credit-union-email-readiness-index",
+  "title": "US Credit Union Email Readiness Index, 2026-Q4",
+  "version": "2026-Q4",
+  "created": "2026-12-09",
+  "homepage": "https://roimaxi.com/research/credit-union-email-readiness-index",
+  "description": "Email security setup (MX, SPF, DMARC, with DKIM reported) of federally insured US credit unions, read from public DNS and graded A to F. By ROI Maximizer. Canonical page: https://roimaxi.com/research/credit-union-email-readiness-index",
+  "keywords": [
+    "dataset",
+    "credit-unions",
+    "email-security",
+    "dmarc",
+    "spf",
+    "ncua",
+    "open-data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "ROI Maximizer",
+      "path": "https://roimaxi.com",
+      "role": "publisher"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NCUA 5300 Call Report quarterly data, cycle 2026-06",
+      "path": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data"
+    },
+    {
+      "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback)"
+    }
+  ],
+  "resources": [
+    {
+      "name": "credit-union-email-readiness-index",
+      "path": "data/credit-union-email-readiness-index.csv",
+      "title": "Credit Union Email Readiness Index 2026-Q4: the 1,000 largest credit unions",
+      "description": "One row per credit union, records read 2026-12-08.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 278177,
+      "hash": "sha256:e64a31376fd14bb344c2f452fade2e87e3e1f12cd94703392533a1bd4869b5a7",
+      "sources": [
+        {
+          "title": "NCUA 5300 Call Report quarterly data, cycle 2026-06",
+          "path": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data"
+        },
+        {
+          "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback)"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition, 2026-Q4"
+          },
+          {
+            "name": "rank_by_assets",
+            "type": "integer",
+            "description": "Rank by total assets among the 1,000 (1 = largest)"
+          },
+          {
+            "name": "credit_union",
+            "type": "string",
+            "description": "Name as filed with the NCUA"
+          },
+          {
+            "name": "ncua_charter",
+            "type": "integer",
+            "description": "NCUA charter number"
+          },
+          {
+            "name": "charter_type",
+            "type": "string",
+            "description": "federal or state"
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "description": "Main-office city"
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Main-office state or territory, two-letter code"
+          },
+          {
+            "name": "total_assets_usd",
+            "type": "integer",
+            "description": "Total assets reported to the NCUA for 30 June 2026, US dollars"
+          },
+          {
+            "name": "domain",
+            "type": "string",
+            "description": "Registrable domain checked (after an adopted homepage redirect)"
+          },
+          {
+            "name": "reported_website_domain",
+            "type": "string",
+            "description": "Registrable domain of the website reported to the NCUA"
+          },
+          {
+            "name": "grade",
+            "type": "string",
+            "description": "A to F; empty when not graded"
+          },
+          {
+            "name": "mx_state",
+            "type": "string",
+            "description": "pass or fail"
+          },
+          {
+            "name": "spf_state",
+            "type": "string",
+            "description": "pass, warn or fail"
+          },
+          {
+            "name": "dmarc_state",
+            "type": "string",
+            "description": "pass, warn or fail"
+          },
+          {
+            "name": "mx_provider",
+            "type": "string",
+            "description": "Inbound mail provider inferred from MX host names"
+          },
+          {
+            "name": "spf_lookups",
+            "type": "integer",
+            "description": "Estimated SPF DNS lookups"
+          },
+          {
+            "name": "spf_all",
+            "type": "string",
+            "description": "How the SPF record ends"
+          },
+          {
+            "name": "spf_over_limit",
+            "type": "string",
+            "description": "yes when over 10 lookups"
+          },
+          {
+            "name": "dmarc_policy",
+            "type": "string",
+            "description": "reject, quarantine, none, missing or invalid"
+          },
+          {
+            "name": "dmarc_pct",
+            "type": "integer",
+            "description": "DMARC pct= when set; empty means 100"
+          },
+          {
+            "name": "dmarc_rua",
+            "type": "string",
+            "description": "yes when rua= is set"
+          },
+          {
+            "name": "dkim_selectors_found",
+            "type": "string",
+            "description": "Common selectors (of 10) with a DKIM key"
+          },
+          {
+            "name": "checked",
+            "type": "date",
+            "description": "Date the records were read"
+          },
+          {
+            "name": "page",
+            "type": "string",
+            "description": "The credit union page on roimaxi.com"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "credit-union-email-readiness-by-size",
+      "path": "data/credit-union-email-readiness-by-size.csv",
+      "title": "By asset band, charter and summary group",
+      "description": "Every federally insured credit union that reports a usable website (3,689), aggregated. No credit union named.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1667,
+      "hash": "sha256:9d575325bfe96f630081a3a71d7384650686899aaefafda09455b88eb490e3fa",
+      "sources": [
+        {
+          "title": "NCUA 5300 Call Report quarterly data, cycle 2026-06",
+          "path": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data"
+        },
+        {
+          "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback)"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition, 2026-Q4"
+          },
+          {
+            "name": "checked",
+            "type": "date",
+            "description": "Date the records were read"
+          },
+          {
+            "name": "size_band",
+            "type": "string",
+            "description": "Asset band, charter group or summary group"
+          },
+          {
+            "name": "credit_unions",
+            "type": "integer",
+            "description": "Credit unions in the group"
+          },
+          {
+            "name": "graded",
+            "type": "integer",
+            "description": "Graded"
+          },
+          {
+            "name": "not_graded",
+            "type": "integer",
+            "description": "Not graded"
+          },
+          {
+            "name": "grade_a",
+            "type": "integer"
+          },
+          {
+            "name": "grade_b",
+            "type": "integer"
+          },
+          {
+            "name": "grade_c",
+            "type": "integer"
+          },
+          {
+            "name": "grade_d",
+            "type": "integer"
+          },
+          {
+            "name": "grade_f",
+            "type": "integer"
+          },
+          {
+            "name": "grade_a_pct",
+            "type": "number"
+          },
+          {
+            "name": "grade_d_or_f_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_reject",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_quarantine",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_none",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_missing",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_reject_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_enforcing_pct",
+            "type": "number"
+          },
+          {
+            "name": "spf_missing",
+            "type": "integer"
+          },
+          {
+            "name": "spf_over_limit",
+            "type": "integer",
+            "description": "yes when over 10 lookups"
+          },
+          {
+            "name": "dkim_found_pct",
+            "type": "number"
+          },
+          {
+            "name": "mx_microsoft",
+            "type": "integer"
+          },
+          {
+            "name": "mx_google",
+            "type": "integer"
+          },
+          {
+            "name": "mx_proofpoint",
+            "type": "integer"
+          },
+          {
+            "name": "mx_mimecast",
+            "type": "integer"
+          },
+          {
+            "name": "mx_barracuda",
+            "type": "integer"
+          },
+          {
+            "name": "mx_cisco",
+            "type": "integer"
+          },
+          {
+            "name": "mx_self",
+            "type": "integer"
+          },
+          {
+            "name": "mx_other",
+            "type": "integer"
+          },
+          {
+            "name": "mx_none",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "credit-union-email-readiness-by-state",
+      "path": "data/credit-union-email-readiness-by-state.csv",
+      "title": "By state or territory",
+      "description": "The same 3,689 credit unions by main-office state. No credit union named.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 5173,
+      "hash": "sha256:3bc2188a3baae6f8cb2da7434fed73856974c4f3f26c8d110be6448a105676db",
+      "sources": [
+        {
+          "title": "NCUA 5300 Call Report quarterly data, cycle 2026-06",
+          "path": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data"
+        },
+        {
+          "title": "Public DNS records via DNS-over-HTTPS (Cloudflare, Google fallback)"
+        }
+      ],
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "edition",
+            "type": "string",
+            "description": "Edition, 2026-Q4"
+          },
+          {
+            "name": "checked",
+            "type": "date",
+            "description": "Date the records were read"
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Main-office state or territory, two-letter code"
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "description": "State or territory name"
+          },
+          {
+            "name": "credit_unions",
+            "type": "integer",
+            "description": "Credit unions in the group"
+          },
+          {
+            "name": "graded",
+            "type": "integer",
+            "description": "Graded"
+          },
+          {
+            "name": "not_graded",
+            "type": "integer",
+            "description": "Not graded"
+          },
+          {
+            "name": "grade_a",
+            "type": "integer"
+          },
+          {
+            "name": "grade_a_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_reject",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_not_enforcing",
+            "type": "integer"
+          },
+          {
+            "name": "dmarc_not_enforcing_pct",
+            "type": "number"
+          },
+          {
+            "name": "dmarc_missing",
+            "type": "integer"
+          },
+          {
+            "name": "grade_d_or_f",
+            "type": "integer"
+          },
+          {
+            "name": "grade_d_or_f_pct",
+            "type": "number"
+          },
+          {
+            "name": "under_100m_credit_unions",
+            "type": "integer"
+          },
+          {
+            "name": "under_100m_graded",
+            "type": "integer"
+          },
+          {
+            "name": "under_100m_dmarc_not_enforcing",
+            "type": "integer"
+          },
+          {
+            "name": "under_100m_dmarc_not_enforcing_pct",
+            "type": "number"
+          },
+          {
+            "name": "under_100m_dmarc_missing",
+            "type": "integer"
+          },
+          {
+            "name": "fewer_than_20_graded",
+            "type": "string",
+            "description": "yes when fewer than 20 graded"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}
