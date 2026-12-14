@@ -1,0 +1,47 @@
+{
+  "title": "US Credit Union Email Readiness Index",
+  "upload_type": "dataset",
+  "description": "<p>Public DNS email records (MX, SPF and DMARC, with DKIM reported) of federally insured US credit unions, graded A to F by ROI Maximizer, records read 8 December 2026. One row per credit union for the 1,000 largest by total assets that report a usable website, plus aggregates by asset band, charter type and state for all 3,689 federally insured credit unions that report a usable website in the NCUA call report.</p><p>The data covers organisations and their public DNS records only; it contains no personal data. A grade describes what the published DNS records show on the read date, not how an organisation handles email in practice. Licence: CC BY 4.0. Credit: ROI Maximizer, with a link to the canonical page.</p><p>Canonical page, with method and grading rules: <a href=\"https://roimaxi.com/research/credit-union-email-readiness-index\">https://roimaxi.com/research/credit-union-email-readiness-index</a></p>",
+  "creators": [
+    {
+      "name": "ROI Maximizer"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "credit unions",
+    "NCUA",
+    "email security",
+    "email authentication",
+    "DMARC",
+    "SPF",
+    "DNS",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://roimaxi.com/research/credit-union-email-readiness-index",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-other",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/muhalaa/us-credit-union-email-readiness-index",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/muhalaa/us-credit-union-email-readiness-index",
+      "relation": "isVariantFormOf",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/moealhosni/us-credit-union-email-readiness-index-2026-q4",
+      "relation": "isVariantFormOf",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ]
+}
